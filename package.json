@@ -1,0 +1,26 @@
+{
+  "name": "moni-watch-action",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action thin client for Moni Watch Cloud — HTTP security headers, DNS/SPF/DMARC, MCP schema-drift, page diff, and Cron Dead Man Switch heartbeats.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/action.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "github-action",
+    "ci-cd",
+    "security-headers",
+    "dns",
+    "dmarc",
+    "spf",
+    "mcp",
+    "schema-drift",
+    "heartbeat",
+    "monitoring"
+  ]
+}

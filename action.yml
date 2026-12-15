@@ -1,0 +1,85 @@
+name: 'Moni Watch Cloud — HTTP Security, DNS, MCP & Heartbeat Gate'
+description: 'CI/CD quality gate for HTTP security headers, DNS/SPF/DMARC, MCP schema-drift, page diff, and Cron Dead Man Switch heartbeat pings.'
+author: 'Moni Watch'
+branding:
+  icon: 'activity'
+  color: 'blue'
+
+inputs:
+  mode:
+    description: "Check mode: 'http', 'dns', 'mcp', 'diff', 'heartbeat', or 'heartbeat-fail'."
+    required: true
+  url:
+    description: 'Target HTTPS URL (required for http, mcp, and diff modes).'
+    required: false
+    default: ''
+  domain:
+    description: 'Target DNS domain name (required for dns mode).'
+    required: false
+    default: ''
+  heartbeat-slug:
+    description: 'Heartbeat monitor slug (required for heartbeat and heartbeat-fail modes).'
+    required: false
+    default: ''
+  message:
+    description: 'Optional status or error message attached to heartbeat pings.'
+    required: false
+    default: ''
+  min-security-headers:
+    description: 'Minimum required HTTP security headers (0..4) for http mode.'
+    required: false
+    default: '0'
+  expected-status:
+    description: 'Expected HTTP status code for http mode (default 200; set empty or "any" to skip).'
+    required: false
+    default: '200'
+  expected-schema-hash:
+    description: 'Expected SHA-256 tools/list schemaHash for mcp mode (fails CI on schema drift).'
+    required: false
+    default: ''
+  require-spf:
+    description: "Require SPF TXT record to be present in dns mode ('true' or 'false')."
+    required: false
+    default: 'false'
+  require-dmarc:
+    description: "Require _dmarc TXT record to be present in dns mode ('true' or 'false')."
+    required: false
+    default: 'false'
+  diff-mode:
+    description: "Extraction mode for diff checks: 'text', 'json', 'regex', or 'raw'."
+    required: false
+    default: 'text'
+  diff-expr:
+    description: 'Optional JSON dot-path (diff-mode=json) or regex pattern (diff-mode=regex).'
+    required: false
+    default: ''
+  expected-content-hash:
+    description: 'Expected SHA-256 contentHash for diff mode (fails CI when content changes).'
+    required: false
+    default: ''
+  base-url:
+    description: 'Moni Watch Cloud base URL override.'
+    required: false
+    default: 'https://monitor.monis.dpdns.org'
+
+outputs:
+  ok:
+    description: "'true' if the gate passed, 'false' otherwise."
+  status:
+    description: 'HTTP status code or heartbeat ping status.'
+  latency-ms:
+    description: 'Measured probe latency in milliseconds.'
+  schema-hash:
+    description: 'SHA-256 MCP tools/list schema hash (mcp mode).'
+  content-hash:
+    description: 'SHA-256 extracted content hash (diff mode).'
+  dns-hash:
+    description: 'Deterministic SHA-256 DNS record set hash (dns mode).'
+  security-present:
+    description: 'Number of required HTTP security headers present out of 4 (http mode).'
+  result-json:
+    description: 'Full JSON response payload returned by Moni Watch Cloud.'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'
