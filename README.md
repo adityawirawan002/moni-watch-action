@@ -1,5 +1,7 @@
 # Moni Watch Cloud — GitHub Action
 
+> **Agent Discovery:** Official MCP Registry [`org.dpdns.monis/moni-watch`](https://registry.modelcontextprotocol.io/v0.1/servers/org.dpdns.monis%2Fmoni-watch/versions/latest) · `npx -y moni-watch-cli` · [A2A 0.3.0 Agent Card](https://monitor.monis.dpdns.org/.well-known/agent-card.json) · [Glama Connector](https://glama.ai/mcp/connectors/org.dpdns.monis/moni-watch) · [x402 Manifest](https://monitor.monis.dpdns.org/.well-known/x402) · [AgentRoute](https://route.monis.dpdns.org/)
+
 Zero-dependency GitHub Actions quality gate powered by [Moni Watch Cloud](https://monitor.monis.dpdns.org).
 Verify post-deploy **HTTP security headers**, **DNS / SPF / DMARC** records, **MCP `tools/list` schema drift**, **webpage / JSON content diffs**, and send **Cron Dead Man's Switch heartbeat pings** directly from any CI/CD workflow.
 
