@@ -178,3 +178,7 @@ Optional no-KYC Pro passes are available at [monitor.monis.dpdns.org/#pro](https
 ## License
 
 MIT
+
+## Native In-Band MCP x402 Pro Key Minting
+
+Connect any MCP 2025-03-26 client to `https://monitor.monis.dpdns.org/mcp` (8 free keyless DevOps tools + `x402_mint_pro_key` for atomic in-band USDC Pro-pass minting via `params._meta["x402/payment"]` on Base or Solana).
