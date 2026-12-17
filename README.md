@@ -182,3 +182,14 @@ MIT
 ## Native In-Band MCP x402 Pro Key Minting
 
 Connect any MCP 2025-03-26 client to `https://monitor.monis.dpdns.org/mcp` (8 free keyless DevOps tools + `x402_mint_pro_key` for atomic in-band USDC Pro-pass minting via `params._meta["x402/payment"]` on Base or Solana).
+
+### Pay-Per-Call x402 Audit (`$0.01 USDC` on Base or Solana)
+
+Agents can run an instant full-stack HTTPS security headers + TLS + DNS/SPF/DMARC audit without an API key via HTTP 402:
+
+```bash
+curl -i "https://monitor.monis.dpdns.org/api/x402/audit?url=https://example.com"
+```
+
+- **x402 Discovery**: `https://monitor.monis.dpdns.org/.well-known/x402`
+- **Indexed on**: `x402scan.com`, `x402dash.com`, `payapi.market`, `402index.io`, Official MCP Registry (`org.dpdns.monis/moni-watch`), and Glama.
