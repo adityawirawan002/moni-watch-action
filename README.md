@@ -1,6 +1,7 @@
 # Moni Watch Cloud — GitHub Action
 
 [![M8ven Trust](https://m8ven.ai/badge/mcp/adityawirawan002/moni-watch-action)](https://m8ven.ai/mcp/adityawirawan002/moni-watch-action?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/adityawirawan002-moni-watch-action-2yvj3k?v=6af29c196640e4095de19955ac06a9c0)](https://m8ven.ai/mcp/adityawirawan002-moni-watch-action-2yvj3k?s=readme)
 
 > **Agent Discovery:** Official MCP Registry [`org.dpdns.monis/moni-watch`](https://registry.modelcontextprotocol.io/v0.1/servers/org.dpdns.monis%2Fmoni-watch/versions/latest) · `npx -y moni-watch-cli` · [A2A 0.3.0 Agent Card](https://monitor.monis.dpdns.org/.well-known/agent-card.json) · [Glama Connector](https://glama.ai/mcp/connectors/org.dpdns.monis/moni-watch) · [x402 Manifest](https://monitor.monis.dpdns.org/.well-known/x402) · [AgentRoute](https://route.monis.dpdns.org/)
 
